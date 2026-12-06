@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Client Intake Form | CleanFreaks Window Washing</title>
+  <meta name="description" content="Provide your contact information and property details to CleanFreaks Window Washing.">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#24183f">
+  <link rel="canonical" href="https://www.cleanfreaksmarietta.com/intake/">
+  <link rel="icon" href="/assets/brand/footer-logo.png">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .intake-header { display: flex; justify-content: center; align-items: center; padding: 18px 24px; }
+    .intake-header img { display: block; width: 190px; max-width: 100%; height: auto; }
+    .intake-main { width: min(100% - 36px, 760px); margin: 0 auto; padding: 36px 0 64px; }
+    .intake-intro { margin: 0 0 24px; text-align: center; }
+    .intake-intro h1 { margin: 8px 0 12px; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; }
+    .intake-intro p:not(.eyebrow) { margin: 0 auto; max-width: 570px; color: var(--muted); }
+    .intake-main .form-card { width: 100%; min-width: 0; }
+    .intake-main .form-card button[type="submit"] { width: 100%; }
+    .intake-footer { text-align: center; padding: 24px 18px; }
+    @media (max-width: 600px) {
+      .intake-main { padding-top: 24px; padding-bottom: 40px; }
+      .intake-main .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="quote-page">
+  <header class="site-header">
+    <div class="intake-header">
+      <a href="/" aria-label="CleanFreaks home"><img src="/assets/brand/footer-logo.png" alt="CleanFreaks Window Washing"></a>
+    </div>
+  </header>
+  <main class="intake-main">
+    <section class="intake-intro" aria-labelledby="intakeTitle">
+      <p class="eyebrow">CleanFreaks Window Washing</p>
+      <h1 id="intakeTitle">Client Intake Form</h1>
+      <p>Please provide your contact information and a few details about the property and services you need. We'll use this information to prepare your quote and follow up with you.</p>
+    </section>
+    <form class="form-card" id="quoteForm" aria-labelledby="intakeTitle">
+        <label class="quote-honeypot" aria-hidden="true">Company website
+          <input name="company_website" tabindex="-1" autocomplete="off">
+        </label>
+        <div class="form-row">
+          <label>Name
+            <input name="name" autocomplete="name" required maxlength="120">
+          </label>
+          <label>Email
+            <input name="email" type="email" autocomplete="email" required maxlength="320">
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>Phone
+            <input name="phone" type="tel" autocomplete="tel">
+          </label>
+          <label>Service
+            <select name="service_id" id="serviceSelect">
+              <option value="">Select a service</option>
+            </select>
+          </label>
+        </div>
+
+        <label>Service address
+          <input name="address" autocomplete="street-address">
+        </label>
+
+        <div class="form-row">
+          <label>City
+            <input name="city" autocomplete="address-level2">
+          </label>
+          <label>State
+            <input name="state" value="GA" maxlength="2" autocomplete="address-level1">
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>ZIP
+            <input name="postal_code" autocomplete="postal-code" inputmode="numeric">
+          </label>
+          <label>Approx. property square footage
+            <input name="property_sqft" type="number" min="1" inputmode="numeric">
+          </label>
+        </div>
+
+        <label>Tell us what you need cleaned
+          <textarea name="message" rows="7" maxlength="5000" placeholder="Include the areas you want cleaned, access concerns, timing, or anything else that helps us quote the work."></textarea>
+        </label>
+
+        <p class="quote-consent">By submitting this form, you acknowledge the <a href="/service-agreement/">Service Agreement</a>, <a href="/terms-of-service/">Terms of Service</a>, and <a href="/privacy-policy/">Privacy Policy</a>.</p>
+
+        <button class="button button-accent" type="submit">Send Quote Request</button>
+        <p class="form-status" id="quoteStatus" role="status"></p>
+      </form>
+  </main>
+  <footer class="site-footer intake-footer">
+    <p>CleanFreaks Window Washing · Marietta, Georgia</p>
+    <p><a href="tel:+15632094627">(563) 209-4627</a></p>
+    <div>© <span id="currentYear"></span> CleanFreaks Window Washing.</div>
+  </footer>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
